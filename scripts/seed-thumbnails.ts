@@ -385,6 +385,19 @@ const FROM_SITE: Entry[] = [
     credit: "디오디피부과의원 청담 공식 블로그",
     sourceUrl: naverUrl("tj32xdcbiswj9", "224247537752"),
   },
+  {
+    collection: "blog-posts",
+    slug: "yeon-incheon-adult-ortho",
+    // 참조 원문 3편의 01~10번은 전부 카드뉴스·브랜드 배너(교정 기간 단축·이벤트 진행 중·모델 얼굴)라 쓸 수 없다(§10-4).
+    // 주 출처 224118449047의 11~20번이 10조각으로 나뉜 원내 사진 한 장이라 이어 붙였다(접수 데스크, 얼굴 없음).
+    // 예온 사이트 사진 01~16과 겹치지 않는 장이고, 기존 예온 편이 쓴 로비·상담 부스·상담실과도 다르다.
+    // 원본은 .thumbnails/candidates/naver/에 손으로 만들어 둔 것이다 — thumbnails:collect가 만들지 않는다.
+    src: cand("naver", "yeon-incheon-adult-ortho_224118449047_split.jpg"),
+    filename: "yeon-incheon-adult-ortho.jpg",
+    alt: "예온치과병원 접수 데스크",
+    credit: "예온치과병원 공식 네이버 블로그",
+    sourceUrl: naverUrl("income3357", "224118449047"),
+  },
 ];
 
 // ── 생성 카드 (차용할 사진이 없는 매거진 10편) ──
