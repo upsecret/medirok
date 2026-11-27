@@ -398,6 +398,16 @@ const FROM_SITE: Entry[] = [
     credit: "예온치과병원 공식 네이버 블로그",
     sourceUrl: naverUrl("income3357", "224118449047"),
   },
+  {
+    collection: "blog-posts",
+    slug: "dod-cheongdam-microneedle-rf",
+    // 원문 3편 34장이 장비 배너·도해 카드뉴스(장비 브랜드명·"1:1 상담"·"정밀하게")·모델 얼굴·
+    // 원장 4인 사진·지도·고지다. 공간 사진(외관·로비)에도 "1:1 상담·맞춤 진료" 문구가 박혀 있어
+    // 16:9로 잘라 내면 글자가 남는다 → 생성 카드(generate-cards.ts BLOG_CARD_SLUGS에 등록)
+    src: gen("dod-cheongdam-microneedle-rf"),
+    alt: "메디록 병원 블로그 대표 이미지",
+    credit: "메디록",
+  },
 ];
 
 // ── 생성 카드 (차용할 사진이 없는 매거진 10편) ──
