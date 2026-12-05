@@ -364,6 +364,20 @@ const FROM_SITE: Entry[] = [
   },
   {
     collection: "blog-posts",
+    slug: "healhouse-pangyo-neck-wrinkles",
+    // 판교점 사진 중 2장이 이미 쓰였다(지점 커버 pangyo_09 시술실 / 다운타임 편 pangyo_13 시술실).
+    // 같은 시술실을 다른 각도로 찍은 pangyo_12·14도 피했다. 유형을 진찰로 구분하는 것이 축인 글이라
+    // 진료실(책상·세면대)을 골랐다. 글자·얼굴·장비 없음.
+    // pangyo_18은 "광선치료실" 안내판, 22·23·25는 레이저 장비가 보여 제외(장비 보유로 읽힘),
+    // hero-02·photo-02는 얼굴·시술 장면, photo-05는 제품 상자(브랜드명)라 제외(§10-4).
+    src: cand("healhouse-site", "pangyo_19.jpg"),
+    filename: "healhouse-pangyo-neck-wrinkles.jpg",
+    alt: "힐하우스피부과 판교점 진료실",
+    credit: "힐하우스피부과 공식 웹사이트",
+    sourceUrl: `${HEALHOUSE_SITE}pangyo/`,
+  },
+  {
+    collection: "blog-posts",
     slug: "yeon-incheon-clear-aligner",
     // 참조 원문 6편의 이미지 44장이 전부 카드뉴스·브랜드 배너·모델 얼굴·약도였다(§10-4).
     // 병원 사이트 사진으로 갔고, 시뮬레이션을 함께 보는 상담 부스를 골랐다 —
@@ -405,6 +419,31 @@ const FROM_SITE: Entry[] = [
     // 원장 4인 사진·지도·고지다. 공간 사진(외관·로비)에도 "1:1 상담·맞춤 진료" 문구가 박혀 있어
     // 16:9로 잘라 내면 글자가 남는다 → 생성 카드(generate-cards.ts BLOG_CARD_SLUGS에 등록)
     src: gen("dod-cheongdam-microneedle-rf"),
+    alt: "메디록 병원 블로그 대표 이미지",
+    credit: "메디록",
+  },
+  {
+    collection: "blog-posts",
+    slug: "yeon-incheon-bone-graft",
+    // 참조 원문 8편(2025 「치과건강상식」 연재)은 편마다 일러스트가 한 장뿐이다(500~700px 정사각, 글자 없음).
+    // 뿌리 없이 뼈 위에 얹힌 치아(224024212309)·글자가 깨진 상악동 도해(223973814832)·해부가 어긋난 두개골
+    // (223947460763)·1-1 썸네일(임플란트 픽스처 모형)과 같은 계열인 임플란트 단면(223971157184)을 빼고,
+    // 치아 뿌리가 잇몸뼈에 박힌 단면을 골랐다. 원본 PNG를 .thumbnails/candidates/naver/에 JPG로 옮겨 둔 것이라
+    // thumbnails:collect가 만들지 않는다(NAVER_SOURCES 미등록 — 1-28과 같은 처리).
+    src: cand("naver", "yeon-incheon-bone-graft_224038166576_01.jpg"),
+    filename: "yeon-incheon-bone-graft.jpg",
+    alt: "잇몸뼈 속에 뿌리를 둔 아래턱 치아의 단면 일러스트",
+    credit: "예온치과병원 공식 네이버 블로그",
+    sourceUrl: naverUrl("income3357", "224038166576"),
+  },
+  {
+    collection: "blog-posts",
+    slug: "dod-cheongdam-laser-lifting",
+    // 원문 3편 76장이 원장 사진·전후 비교(얼굴)·장비 배너("추천해요"·"정품 마크"·파장 수치)·지도·진료시간·고지다.
+    // 224327227361의 10~39번은 3×10 조각의 원내 사진 한 장인데, 이어 붙이면 접수 데스크 —
+    // 매거진 guide-cheongdam-derma-by-procedure-2026 썸네일과 같은 공간이다. 상담실(세로)·파우더룸(671×427)
+    // 조각은 1280×720으로 쓸 수 없다 → 생성 카드(generate-cards.ts BLOG_CARD_SLUGS에 등록)
+    src: gen("dod-cheongdam-laser-lifting"),
     alt: "메디록 병원 블로그 대표 이미지",
     credit: "메디록",
   },
