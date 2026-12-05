@@ -3,6 +3,11 @@
 export interface SubwayStation { name: string; slug: string; }
 export interface SubwayLine { lineName: string; lineSlug: string; region: string; stations: SubwayStation[]; }
 
+import { SITE_URL } from "@/lib/site";
+
+/** 역주변 공개 경로 세그먼트. 라우트 폴더는 ASCII(`station`)다 — src/middleware.ts가 rewrite한다. */
+export const STATION_SEGMENT = "역";
+
 export const SUBWAY_REGIONS = ["수도권", "부산", "대전", "대구", "광주", "울산", "경남"] as const;
 
 export const SUBWAY_LINES: SubwayLine[] = [
@@ -57,4 +62,9 @@ export function linesByRegion(region: string): SubwayLine[] { return SUBWAY_LINE
 export function findStation(lineSlug: string, stationSlug: string): { line: SubwayLine; station: SubwayStation } | undefined {
   const line = LINE_BY_SLUG[lineSlug]; if (!line) return undefined;
   const station = line.stations.find((s) => s.slug === stationSlug); return station ? { line, station } : undefined;
+}
+
+/** 역주변 페이지 공개 절대 URL. 라우트 폴더는 station/이지만 공개 주소는 한글 `역/`이다(src/middleware.ts). */
+export function stationUrl(lineSlug: string, stationSlug: string): string {
+  return `${SITE_URL}/hospitals/${STATION_SEGMENT}/${lineSlug}/${stationSlug}`;
 }

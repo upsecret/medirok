@@ -8,6 +8,7 @@
  * - regions: 경기 › 분당구 · 경기 › 팔달구 · 대구 › 동구 를 신규 upsert
  *   (서울·경기·대구, 강남구·광진구는 운영 DB에 이미 있다 — 2026-09-16 조회)
  * - hospitals: 강남·건대·판교·수원·대구 5개 지점을 slug 기준 upsert, 소속 전문의 16명 포함
+ *   (2026-12-05 공식 사이트 재대조: 강남 박새미 원장 페이지 404 → 제외, 건대 문익준 원장 추가 — 여전히 16명)
  * - 여러 번 실행해도 안전(존재하면 update, 없으면 create)
  *
  * 데이터 출처(2026-09): healhouseskin.com 공식 — 지점 페이지의 JSON-LD(MedicalClinic: 주소·전화·요일별 진료시간),
@@ -80,7 +81,7 @@ async function main() {
     // JSON-LD aggregateRating에는 넘기지 않는다 — 런북 §11-5.
     rating: 5.0,
     reviewCount: 48,
-    doctorCount: 4,
+    doctorCount: 3,
     tags: ["안티에이징", "리프팅", "스킨부스터", "필러", "색소", "여드름 흉터", "백반증"],
     certification: {
       stage1History: false,
@@ -89,13 +90,13 @@ async function main() {
       stage2Detail:
         "구글맵 공개 후기 48개 중 3건 발췌 게시(2026-10 확인) · 메디록 영수증·휴대폰 인증 후기는 수집 전",
       stage3Credentials: true,
-      stage3Detail: "공식 사이트 의료진 소개 기준 피부과 전문의 4명 진료",
+      stage3Detail: "공식 사이트 의료진 소개 기준 피부과 전문의 3명 진료",
       stage4Facility: false,
       stage4Detail: "",
       certifiedAt: "",
     },
     curationNote: {
-      text: "강남대로 논현역 3번 출구 인근의 힐하우스피부과 강남점입니다. 피부과 전문의 4명이 진단부터 시술 설계까지 직접 진료하며, 대학병원에서 백반증을 진료·연구해 온 전문의가 백반증 진료를 맡고 있습니다. 리프팅·스킨부스터 등 안티에이징 진료를 함께 운영합니다.",
+      text: "강남대로 논현역 3번 출구 인근의 힐하우스피부과 강남점입니다. 피부과 전문의 3명이 진단부터 시술 설계까지 직접 진료하며, 대학병원에서 백반증을 진료·연구해 온 전문의가 백반증 진료를 맡고 있습니다. 리프팅·스킨부스터 등 안티에이징 진료를 함께 운영합니다.",
       curatorName: "메디록 큐레이션팀",
       curatorTitle: "",
     },
@@ -128,18 +129,6 @@ async function main() {
           "후즈후피부과 동탄점 원장",
           "힐하우스피부과 강남점 대표원장",
           "가톨릭대학교 의과대학 졸업",
-        ],
-      },
-      {
-        slug: "park-saemi",
-        nameKr: "박새미",
-        title: "원장",
-        specialty: "퍼스널 안티에이징·디자인 리프팅",
-        credentials: [
-          "힐하우스피부과 대표",
-          "전) 후즈후피부과 압구정점",
-          "보건복지부 인증 피부과 전문의",
-          "가톨릭중앙의료원 인턴 및 피부과 전공의 수료",
         ],
       },
       {
@@ -218,7 +207,7 @@ async function main() {
     // JSON-LD aggregateRating에는 넘기지 않는다 — 런북 §11-5.
     rating: 4.4,
     reviewCount: 25,
-    doctorCount: 2,
+    doctorCount: 3,
     tags: ["안티에이징", "리프팅", "스킨부스터", "필러", "색소", "여드름 흉터"],
     certification: {
       stage1History: false,
@@ -227,7 +216,7 @@ async function main() {
       stage2Detail:
         "구글맵 공개 후기 25개 중 3건 발췌 게시(2026-10 확인) · 메디록 영수증·휴대폰 인증 후기는 수집 전",
       stage3Credentials: true,
-      stage3Detail: "공식 사이트 의료진 소개 기준 피부과 전문의 2명 진료",
+      stage3Detail: "공식 사이트 의료진 소개 기준 피부과 전문의 3명 진료",
       stage4Facility: false,
       stage4Detail: "",
       certifiedAt: "",
@@ -262,6 +251,21 @@ async function main() {
           "토론토대학교 생명과학 전공",
           "가톨릭대학교 의과대학 졸업",
           "가톨릭중앙의료원 인턴 및 피부과 전공의",
+        ],
+      },
+      {
+        // 2026-12-05 추가 — healhouseskin.com/ko/doctors/moon-ikjun/ (JSON-LD affiliation = 건대점)
+        slug: "moon-ikjun",
+        nameKr: "문익준",
+        title: "원장",
+        specialty: "흉터 치료 및 재건·켈로이드·안면 윤곽 개선·모발질환",
+        credentials: [
+          "서울대학교 의과대학 졸업",
+          "서울대학교 병원 인턴",
+          "서울아산병원 피부과 전공의",
+          "서울아산병원 피부과 임상강사",
+          "신촌 세브란스병원 피부과 임상연구조교수",
+          "서울아산병원 피부과 임상조교수",
         ],
       },
     ],
@@ -682,6 +686,29 @@ async function main() {
       // 일요일·공휴일 휴진 → 미기입. 점심시간은 사이트에 표기가 없어 미기입.
     },
   });
+
+  // 공식 사이트에서 빠진 의료진 — 소개 페이지 404(2026-12-05 확인). 병원 시드는 upsert만 하므로
+  // doctors 문서가 남아 상세 페이지에 계속 나온다. 저자로 쓰는 글이 없을 때만 지운다(멱등).
+  const RETIRED_DOCTORS = ["park-saemi"];
+  console.log("• 빠진 의료진 정리");
+  for (const slug of RETIRED_DOCTORS) {
+    const found = await payload.find({ collection: "doctors", where: { slug: { equals: slug } }, limit: 1, depth: 0 });
+    const doc = found.docs[0];
+    if (!doc) {
+      console.log(`  = 이미 없음  doctors/${slug}`);
+      continue;
+    }
+    const [mags, posts] = await Promise.all([
+      payload.find({ collection: "magazines", where: { authorDoctor: { equals: doc.id } }, limit: 1, depth: 0 }),
+      payload.find({ collection: "blog-posts", where: { authorDoctor: { equals: doc.id } }, limit: 1, depth: 0 }),
+    ]);
+    if (mags.totalDocs + posts.totalDocs > 0) {
+      console.warn(`  ⚠ doctors/${slug} — 저자로 쓰는 글이 있어 남겨 둠`);
+      continue;
+    }
+    await payload.delete({ collection: "doctors", id: doc.id });
+    console.log(`  ✗ delete  doctors/${slug}`);
+  }
 
   console.log("\n✅ 힐하우스피부과 5개 지점 등록 완료");
   process.exit(0);

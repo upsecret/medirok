@@ -56,7 +56,7 @@ async function main() {
     slug: "디오디피부과의원청담",
     nameKr: "디오디피부과의원 청담",
     shortDescription:
-      "청담 도산대로 하이엔드 안티에이징 · 국내 피부과 최초 첨단재생의료실시기관 · 줄기세포 재생의료",
+      "청담 도산대로 안티에이징 피부과 · 보건복지부 지정 첨단재생의료실시기관",
     departmentSlug: "dermatology",
     sidoSlug: "서울",
     regionSlug: "강남구",
@@ -76,9 +76,6 @@ async function main() {
     doctorCount: 5,
     tags: [
       "안티에이징",
-      "줄기세포",
-      "NK세포",
-      "첨단재생의료",
       "울쎄라",
       "써마지",
       "쥬베룩",
@@ -89,18 +86,18 @@ async function main() {
     certification: {
       stage1History: true,
       stage1Detail:
-        "국내 피부과 최초 보건복지부 지정 첨단재생의료실시기관 · 청담 도산대로 안티에이징 전문",
+        "보건복지부 지정 첨단재생의료실시기관 · 청담 도산대로 안티에이징 진료",
       stage2Reviews: false,
       stage2Detail: "실방문 후기 수집 진행 중",
       stage3Credentials: true,
       stage3Detail: "피부과 전문의(대표원장 이준) 등 의료진 상주",
       stage4Facility: true,
       stage4Detail:
-        "디오디 줄기세포 센터 · 메타뷰(MetaVu) 3D 맞춤 진단 · 울쎄라·써마지 등 온디맨드 리프팅/부스터 장비 · 전용 주차장·발렛",
+        "메타뷰(MetaVu) 3D 맞춤 진단 · 울쎄라·써마지 등 온디맨드 리프팅/부스터 장비 · 전용 주차장·발렛",
       certifiedAt: "",
     },
     curationNote: {
-      text: "청담 도산대로에 위치한 하이엔드 안티에이징 클리닉으로, 국내 피부과 최초로 보건복지부 지정 첨단재생의료실시기관에 선정됐습니다. 줄기세포·NK세포 기반 재생의료(이나셀)와 울쎄라·써마지 등 온디맨드 리프팅, 콜라겐 부스터 라인을 메타뷰(MetaVu) 3D 맞춤 진단으로 설계합니다. 외국인 환자 상담·의료관광 서비스와 전용 주차·발렛을 운영합니다.",
+      text: "청담 도산대로에 위치한 안티에이징 피부과로, 보건복지부 지정 첨단재생의료실시기관입니다. 울쎄라·써마지 등 온디맨드 리프팅과 콜라겐 부스터 라인을 메타뷰(MetaVu) 3D 맞춤 진단으로 설계합니다. 외국인 환자 상담·의료관광 서비스와 전용 주차·발렛을 운영합니다.",
       curatorName: "메디록 큐레이션팀",
       curatorTitle: "",
     },

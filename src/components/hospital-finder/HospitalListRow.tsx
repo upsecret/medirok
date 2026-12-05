@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Hospital } from "@/types";
-import { formatKRW, hasRatingAggregate } from "@/lib/format";
+import { formatCertificationBadge, formatKRW, hasRatingAggregate } from "@/lib/format";
 import { HospitalImage } from "@/components/HospitalImage";
 
 interface Props {
@@ -25,7 +25,7 @@ export function HospitalListRow({ hospital: h, deptName, onSelect }: Props) {
             <div>
               {h.certification && (
                 <span className="inline-flex rounded-full bg-[var(--color-primary-700)] px-2.5 py-1 text-xs font-semibold text-white">
-                  메디록 인증
+                  {formatCertificationBadge(h.certification)}
                 </span>
               )}
               <Link href={`/hospital/${h.slug}`}>

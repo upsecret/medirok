@@ -5,6 +5,7 @@
 import Link from "next/link";
 import type { Route } from "next";
 import type { Doctor, Hospital, Magazine } from "@/types";
+import { formatCertificationBadge } from "@/lib/format";
 
 interface AuthorProfileProps {
   /** 의사 저자가 있는 경우 (이때 의원 링크 + 다른 글 자동 표시) */
@@ -69,8 +70,15 @@ export function AuthorProfile({
                 href={`/hospital/${hospital.slug}` as Route}
                 className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 text-xs text-[var(--color-accent-700)] bg-[var(--color-accent-50)] border border-[var(--color-accent-200)] rounded hover:border-[var(--color-accent-400)]"
               >
-                <span className="text-[var(--color-accent-600)] font-medium">메디록 인증</span>
-                <span className="text-[var(--color-text-muted)]">·</span>
+                {/* 통과 단계를 그대로 말한다(format.ts) — 예전 "메디록 인증"은 3/4단계 의원도 인증 완료로 읽혔다 */}
+                {hospital.certification && (
+                  <>
+                    <span className="text-[var(--color-accent-600)] font-medium">
+                      {formatCertificationBadge(hospital.certification)}
+                    </span>
+                    <span className="text-[var(--color-text-muted)]">·</span>
+                  </>
+                )}
                 {hospital.nameKr}
                 <span className="text-[var(--color-text-muted)]">→</span>
               </Link>

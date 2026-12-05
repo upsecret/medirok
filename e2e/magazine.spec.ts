@@ -151,7 +151,9 @@ test.describe("매거진 상세", () => {
     // 저자 의사 → 소속 의원 상세로의 cross-link (FK 관계로만 파생 가능)
     const hospitalLink = author.locator(`a[href="/hospital/${cl.authorHospitalSlug}"]`);
     await expect(hospitalLink).toBeVisible();
-    await expect(hospitalLink.getByText("메디록 인증")).toBeVisible();
+    // 배지는 통과 단계를 그대로 말한다(formatCertificationBadge) — "메디록 4단계 인증" 또는 "메디록 인증 N/4단계".
+    // 2026-12-05 전에는 단계와 상관없이 "메디록 인증"이라고만 적었다.
+    await expect(hospitalLink.getByText(/메디록 (4단계 인증|인증 [0-3]\/4단계)/)).toBeVisible();
   });
 
   // slug→FK 전환: linkedHospitals(hasMany 관계)가 "관련 메디록 의원" 카드로 노출된다.

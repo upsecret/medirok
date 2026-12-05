@@ -2,16 +2,17 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { HospitalCard } from "@/components/HospitalCard";
 import { getAllHospitals, decodeParam } from "@/lib/hospitals-data";
-import { findStation } from "@/lib/stations";
+import { findStation, stationUrl } from "@/lib/stations";
 
-// 이 라우트만 동적으로 남는다.
+// 공개 주소는 /hospitals/역/[line]/[station]이다. 이 폴더(station/)는 내부 경로다.
 //
-// generateStaticParams를 붙이면 프리렌더가 InvalidCharacterError로 깨진다
-// (/hospitals/역/인천지하철1호선/아라역). 세그먼트에 **리터럴 한글 디렉터리(역/)**가
-// 있는 라우트는 이 프로젝트에서 이미 알려진 문제다 — docs/e2e-test-plan.md의
-// "역 페이지 404(정적 한글 세그먼트 라우팅)" 항목과 같은 뿌리로 보인다.
-// 그 버그를 먼저 고쳐야 캐시를 켤 수 있다. 지금은 캐시 없이 동적 렌더 —
-// 이전과 동일한 동작이다.
+// 예전에는 폴더 이름이 리터럴 한글(역/)이었는데, 배포본에서 그 정적 세그먼트가
+// 매칭되지 않아 요청이 [sido]/[gu]/[dept]로 떨어지고 404가 났다(sitemap 역 URL 7건,
+// 2026-12-05 운영 확인). 그래서 폴더는 ASCII로 두고 src/middleware.ts가
+// /hospitals/역/… 요청을 이 경로로 rewrite한다. /hospitals/station/…을 직접 열면
+// 한글 주소로 301 — 같은 페이지가 두 주소로 색인되지 않게 한다.
+//
+// generateStaticParams는 붙이지 않는다(예전 InvalidCharacterError 이력). ISR로 둔다.
 export const revalidate = 1800;
 
 interface PageProps {
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${found.station.name} 인근 메디록 인증 병원 | ${found.line.lineName}`,
     description: `${found.line.lineName} ${found.station.name} 주변 메디록 4단계 인증 병원. 평점·가격·후기를 비교하세요.`,
+    alternates: { canonical: stationUrl(found.line.lineSlug, found.station.slug) },
   };
 }
 

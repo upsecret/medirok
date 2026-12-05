@@ -218,14 +218,25 @@ test.describe("병원 상세", () => {
 });
 
 test.describe("역주변 SEO 페이지", () => {
-  // 앱 버그(검증 필요): /hospitals/역/... 정적 한글 세그먼트가 404를 반환
-  // (라우트 파일은 존재: src/app/(frontend)/hospitals/역/[line]/[station]/page.tsx).
-  // sitemap에 역 URL이 포함되므로 프로덕션 크롤에도 영향 — 수정 후 fixme 해제.
-  test.fixme("역 페이지(/hospitals/역/2호선/강남역)가 렌더된다", async ({ page }) => {
+  // 2026-12-05 수정: 리터럴 한글 폴더(역/)가 배포본에서 매칭되지 않아 404였다.
+  // 라우트 폴더를 station/으로 옮기고 middleware가 /hospitals/역/…을 rewrite한다.
+  test("역 페이지(/hospitals/역/2호선/강남역)가 렌더된다", async ({ page }) => {
     const res = await page.goto("/hospitals/역/2호선/강남역");
     expect(res?.status()).toBe(200);
     await expect(page.getByText("강남역").first()).toBeVisible();
     await expect(page).toHaveTitle(/강남역/);
+  });
+
+  test("역 페이지 canonical은 한글 공개 주소다", async ({ page }) => {
+    await page.goto("/hospitals/역/2호선/강남역");
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(decodeURI(canonical ?? "")).toMatch(/\/hospitals\/역\/2호선\/강남역$/);
+  });
+
+  test("내부 경로(/hospitals/station/…)는 한글 주소로 301", async ({ request }) => {
+    const res = await request.get("/hospitals/station/2호선/강남역", { maxRedirects: 0 });
+    expect(res.status()).toBe(301);
+    expect(decodeURI(res.headers()["location"] ?? "")).toContain("/hospitals/역/2호선/강남역");
   });
 
   test("존재하지 않는 역은 404를 반환한다", async ({ request }) => {
