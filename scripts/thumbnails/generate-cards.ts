@@ -141,6 +141,10 @@ const BLOG_CARD_SLUGS = [
   // 원내 사진 조각을 이어 붙인 접수 데스크는 매거진 guide-cheongdam-derma-by-procedure-2026과 같은 공간이고,
   // 상담실·파우더룸 조각은 세로이거나 작아 1280×720으로 쓸 수 없다(2026-12-05).
   "dod-cheongdam-laser-lifting",
+  // 원문 3편 75장이 장비 사진·도해 카드뉴스(장비 브랜드명·"FDA 승인"·"맥시멈"·"추천드립니다"·"1:1 상담")·
+  // 모델 얼굴·원장 사진·전후 비교 3장·진료시간·지도·고지다. 원내 사진은 세로 조각이라 이어 붙여도
+  // 높이 373~398px이다(2026-12-16).
+  "dod-cheongdam-monopolar-rf",
 ];
 
 async function run(): Promise<void> {

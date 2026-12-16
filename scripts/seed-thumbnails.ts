@@ -447,6 +447,45 @@ const FROM_SITE: Entry[] = [
     alt: "메디록 병원 블로그 대표 이미지",
     credit: "메디록",
   },
+  {
+    collection: "blog-posts",
+    slug: "yeon-incheon-tooth-trauma",
+    // 참조 원문 5편(2025 「치과건강상식」 연재)은 편마다 일러스트가 한 장뿐이다(500~700px 정사각, 글자 없음).
+    // 금이 간 어금니 단면(224004236661 — 깨짐 축이라 이 글과 어긋남)·피 흐르는 혀(223934889291 — 상처 그림)·
+    // 잇몸뼈 속 어금니 단면(224039132983 — yeon-incheon-bone-graft 썸네일과 같은 계열)·턱 모형 사이에 뜬 치아
+    // (224016853678 — 해부가 어긋남)를 빼고, 주 출처의 "치아 머리 쪽을 잡아 우유 컵에 넣는" 일러스트를 골랐다.
+    // 원본 PNG를 .thumbnails/candidates/naver/에 JPG로 옮겨 둔 것이라 thumbnails:collect가 만들지 않는다
+    // (NAVER_SOURCES 미등록 — 1-28·1-30과 같은 처리).
+    src: cand("naver", "yeon-incheon-tooth-trauma_223980427191_01.jpg"),
+    filename: "yeon-incheon-tooth-trauma.jpg",
+    alt: "손가락으로 치아 머리 쪽을 잡아 우유가 담긴 컵에 넣는 일러스트",
+    credit: "예온치과병원 공식 네이버 블로그",
+    sourceUrl: naverUrl("income3357", "223980427191"),
+  },
+  {
+    collection: "blog-posts",
+    slug: "dod-cheongdam-monopolar-rf",
+    // 원문 3편 75장이 장비 사진·도해 카드뉴스(장비 브랜드명·"FDA 승인"·"맥시멈"·"추천드립니다"·"1:1 상담")·
+    // 모델 얼굴·원장 사진·전후 비교 3장(224193422315 07, 224333385441 02·03)·진료시간·지도·고지다.
+    // 외관 사진에도 "1:1 상담"이 박혀 있고, 원내 사진은 세로 조각(16·30조각)이라 이어 붙여도 높이 373~398px로
+    // 1280×720을 만들 수 없다 → 생성 카드(generate-cards.ts BLOG_CARD_SLUGS에 등록)
+    src: gen("dod-cheongdam-monopolar-rf"),
+    alt: "메디록 병원 블로그 대표 이미지",
+    credit: "메디록",
+  },
+  {
+    collection: "blog-posts",
+    slug: "healhouse-daegu-double-chin-jaw",
+    // 대구점 사진 중 2장이 이미 쓰였다(지점 커버 daegu_03 대기 라운지 / 시술 선택 편 daegu_14 상담실).
+    // 이중턱·사각턱 주사가 축인 글이라 시술실(침대·세면대)을 골랐다. 얼굴·장비·홍보 문구 없음.
+    // 벽·거울의 "HEAL HOUSE" 각인 사인은 병원명이라 그대로 둔다. daegu_20(대기 소파·TV)·
+    // daegu_22(접수 데스크, 큰 로고)도 봤지만 시술 주제에는 시술실이 맞다.
+    src: cand("healhouse-site", "daegu_21.jpg"),
+    filename: "healhouse-daegu-double-chin-jaw.jpg",
+    alt: "힐하우스피부과 대구점 시술실",
+    credit: "힐하우스피부과 공식 웹사이트",
+    sourceUrl: `${HEALHOUSE_SITE}daegu/`,
+  },
 ];
 
 // ── 생성 카드 (차용할 사진이 없는 매거진 10편) ──

@@ -57,7 +57,7 @@ async function main() {
     regionSlug: "서구",
     dongSlug: "당하동",
     addressLine: "인천광역시 서구 이음4로 6, KR법조타워 5층 (당하동)",
-    nearestStation: "인천 2호선 아라역 6번 출구",
+    nearestStation: "인천 1호선 아라역 6번 출구",
     nearestStationName: "아라역",
     walkingMinutes: 1,
     tier: "PREMIUM",
