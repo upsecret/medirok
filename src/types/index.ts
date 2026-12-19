@@ -11,7 +11,8 @@ export type DepartmentSlug =
   | "internal-medicine"
   | "checkup"
   | "cardiology"
-  | "urology";
+  | "urology"
+  | "plastic-surgery";
 
 export interface Department {
   slug: DepartmentSlug;

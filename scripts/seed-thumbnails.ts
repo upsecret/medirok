@@ -596,6 +596,12 @@ const LOGOS: Entry[] = [
     kind: "logo",
     field: "logo",
   },
+  // ── 2026-12-19 등록 5곳 — 공식 사이트에서 받은 마크(.thumbnails/candidates/<id>-site/, 눈으로 선별) ──
+  { collection: "hospitals", slug: "진성형외과", src: cand("drchin-site", "logo-emblem.png"), filename: "drchin-logo.png", alt: "진성형외과 로고", credit: "진성형외과", sourceUrl: "https://drchin.co.kr/", kind: "logo", field: "logo" },
+  { collection: "hospitals", slug: "닥터정리반의원", src: cand("liban-site", "logo_LB.png"), filename: "liban-logo.png", alt: "닥터정리반의원 로고", credit: "닥터정리반의원", sourceUrl: "https://liban.kr/", kind: "logo", field: "logo" },
+  { collection: "hospitals", slug: "강남셀리팅의원", src: cand("celliting-site", "logo_m_n.png"), filename: "celliting-logo.png", alt: "강남셀리팅의원 로고", credit: "강남셀리팅의원", sourceUrl: "https://www.celliting-clinic.com/", kind: "logo", field: "logo" },
+  { collection: "hospitals", slug: "kd스타피부과의원", src: cand("starderm-site", "icon.svg"), filename: "starderm-logo.png", alt: "KD스타피부과의원 로고", credit: "KD스타피부과의원", sourceUrl: "https://starderm.co.kr/", kind: "logo", field: "logo" },
+  { collection: "hospitals", slug: "초지라온산부인과의원", src: cand("cjraon-site", "logo_3382da29e9ce7.png"), filename: "cjraon-logo.png", alt: "초지라온산부인과의원 로고", credit: "초지라온산부인과의원", sourceUrl: "https://cjraonobgy.co.kr/", kind: "logo", field: "logo" },
 ];
 
 // ── 의원 커버 (/blog 카드 배경) ──
@@ -675,6 +681,12 @@ const COVERS: Entry[] = [
     sourceUrl: `${HEALHOUSE_SITE}daegu/`,
     field: "coverImage",
   },
+  // ── 2026-12-19 등록 5곳 — 공식 사이트 공간 사진(사람·전후·홍보 글자 없음, 눈으로 선별) ──
+  { collection: "hospitals", slug: "진성형외과", src: cand("drchin-site", "consult-room2-crop.jpg"), filename: "drchin-cover.jpg", alt: "진성형외과 상담실", credit: "진성형외과 공식 웹사이트", sourceUrl: "https://drchin.co.kr/about/", field: "coverImage" },
+  { collection: "hospitals", slug: "닥터정리반의원", src: cand("liban-site", "doctor_facility_img03.png"), filename: "liban-cover.jpg", alt: "닥터정리반의원 진료실 복도", credit: "닥터정리반의원 공식 홈페이지", sourceUrl: "https://liban.kr/about/doctor.php", field: "coverImage" },
+  { collection: "hospitals", slug: "강남셀리팅의원", src: cand("celliting-site", "5-0-space-room.webp"), filename: "celliting-cover.jpg", alt: "강남셀리팅의원 상담실", credit: "강남셀리팅의원 공식 웹사이트", sourceUrl: "https://www.celliting-clinic.com/about/", field: "coverImage" },
+  { collection: "hospitals", slug: "kd스타피부과의원", src: cand("starderm-site", "clinic_lounge.jpg"), filename: "starderm-cover.jpg", alt: "KD스타피부과의원 대기 공간", credit: "KD스타피부과의원 공식 웹사이트", sourceUrl: "https://starderm.co.kr/about", field: "coverImage" },
+  { collection: "hospitals", slug: "초지라온산부인과의원", src: cand("cjraon-site", "about_7820ce68f13ec.jpg"), filename: "cjraon-cover.jpg", alt: "초지라온산부인과의원 대기실", credit: "초지라온산부인과의원 공식 홈페이지", sourceUrl: "https://cjraonobgy.co.kr/sub01_01", field: "coverImage" },
 ];
 
 const ENTRIES: Entry[] = [

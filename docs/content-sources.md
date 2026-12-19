@@ -932,6 +932,16 @@ DB에도 `sourcePosts`·`media.credit`이 들어가 있지만, DB는 "지금 상
 | 힐하우스피부과 수원점 | `coverImage` | `healhouse-suwon-cover.jpg` | 대기 공간 | 힐하우스피부과 공식 웹사이트 https://healhouseskin.com/ko/clinics/suwon/ |
 | 힐하우스피부과 대구점 | `logo` | `healhouse-logo.png` | 심볼 마크(5개 지점 공유) | 힐하우스피부과 공식 웹사이트 https://healhouseskin.com/ |
 | 힐하우스피부과 대구점 | `coverImage` | `healhouse-daegu-cover.jpg` | 대기 라운지 | 힐하우스피부과 공식 웹사이트 https://healhouseskin.com/ko/clinics/daegu/ |
+| 진성형외과 | `logo` | `drchin-logo.png` | 원형 JR 엠블럼 | 진성형외과 공식 웹사이트 https://drchin.co.kr/ (2026-12-19) |
+| 진성형외과 | `coverImage` | `drchin-cover.jpg` | 상담실 — /about/ '병원 둘러보기' 영상 14초 장면, 자막 부분 잘라냄(정지 사진 없음) | 진성형외과 공식 웹사이트 https://drchin.co.kr/about/ |
+| 닥터정리반의원 | `logo` | `liban-logo.png` | 청록 LB 심볼(90px — 원본 요청 대상) | 닥터정리반의원 공식 홈페이지 https://liban.kr/ |
+| 닥터정리반의원 | `coverImage` | `liban-cover.jpg` | 개별 룸 복도 | 닥터정리반의원 공식 홈페이지 https://liban.kr/about/doctor.php |
+| 강남셀리팅의원 | `logo` | `celliting-logo.png` | 빨간 심볼 + 국·영문 로고 | 강남셀리팅의원 공식 웹사이트 https://www.celliting-clinic.com/ |
+| 강남셀리팅의원 | `coverImage` | `celliting-cover.jpg` | 상담실 | 강남셀리팅의원 공식 웹사이트 https://www.celliting-clinic.com/about/ |
+| KD스타피부과의원 | `logo` | `starderm-logo.png` | 짙은 녹색 엠블럼(icon.svg) | KD스타피부과의원 공식 웹사이트 https://starderm.co.kr/ |
+| KD스타피부과의원 | `coverImage` | `starderm-cover.jpg` | 대기 공간 | KD스타피부과의원 공식 웹사이트 https://starderm.co.kr/about |
+| 초지라온산부인과의원 | `logo` | `cjraon-logo.png` | 분홍 마크(79×55 — 짙은 색·고해상도 원본 요청 대상) | 초지라온산부인과의원 공식 홈페이지 https://cjraonobgy.co.kr/ |
+| 초지라온산부인과의원 | `coverImage` | `cjraon-cover.jpg` | 대기실 | 초지라온산부인과의원 공식 홈페이지 https://cjraonobgy.co.kr/sub01_01 |
 
 **이미지 선별 규칙** (자동 판별 불가 — 반드시 눈으로 확인)
 
@@ -958,6 +968,11 @@ DB에도 `sourcePosts`·`media.credit`이 들어가 있지만, DB는 "지금 상
 | 힐하우스피부과 판교점 | 4.3 | 47 | 3건 | 구글맵 "힐하우스피부과의원 판교점" (2026-10-31) | **확인 필요** | **0건** |
 | 힐하우스피부과 수원점 | 4.4 | 17 | 3건 | 구글맵 "힐하우스피부과 수원점" (2026-10-31) | **확인 필요** | **0건** |
 | 힐하우스피부과 대구점 | 5.0 | 4 | 3건 | 구글맵 "힐하우스피부과의원 대구점" (2026-10-31) | **확인 필요** | **0건** |
+| 진성형외과 | 4.2 | 64 | 3건 | 구글맵 "진성형외과" (2026-12-19) | 고객사(등록 요청) | **0건** |
+| 닥터정리반의원 | 5.0 | 7 | 3건 | 구글맵 "닥터정 리반의원" (2026-12-19) | 고객사(등록 요청) | **0건** |
+| 강남셀리팅의원 | 5.0 | 14 | 1건 | 구글맵 "강남셀리팅의원" (2026-12-19, 비로그인 노출 5건 중 4건은 자동 번역·브랜드·가격·효과 표현이라 제외) | 고객사(등록 요청) | **0건** |
+| KD스타피부과의원 | 3.0 | 2 | 1건 | 구글맵 "스타피부과의원" (2026-12-19, ★1 1건은 가격 언급으로 제외) | 고객사(등록 요청) | **0건** |
+| 초지라온산부인과의원 | 0 | 0 | 0건 | 구글맵에 장소 없음 (2026-12-19, 검색 4회) | 고객사(등록 요청) | **0건** |
 
 발췌 선별은 예온·디오디 선례와 같은 기준이다 — 기기·제품 브랜드명은 **그대로 두고**(기존 디오디 발췌에
 "엘라비에 리투오"·"덴서티"가 들어 있다), **가격 수치·타 의료기관 비교·과한 시술 권유 문장은 뺀다.**
