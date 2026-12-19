@@ -1,6 +1,19 @@
 import type { BlogSourcePost } from "@/types";
 import { blogSourceLabel } from "@/lib/blog-source";
 
+
+/**
+ * 병원명 뒤 주격 조사(이/가). 끝 글자에 받침이 있으면 "이", 없으면 "가".
+ * 예전에는 "이"로 고정해 "진성형외과이 직접 작성해…"로 렌더됐다(2026-12-19).
+ * 한글이 아닌 글자로 끝나면(영문·숫자) "이(가)" 대신 받침 없는 쪽으로 본다 — 병원명은 한글로 끝난다.
+ */
+function subjectParticle(name: string): string {
+  const last = name.trim().slice(-1);
+  const code = last.charCodeAt(0) - 0xac00;
+  if (code < 0 || code > 11171) return "가";
+  return code % 28 === 0 ? "가" : "이";
+}
+
 interface BlogSourceAttributionProps {
   hospitalName: string;
   sourceBlogName: string;
@@ -25,6 +38,11 @@ export function BlogSourceAttribution({
   sourcePosts,
 }: BlogSourceAttributionProps) {
   const source = blogSourceLabel(sourceBlogUrl);
+  // 원출처가 두 채널에 걸치면(예: 네이버 블로그 + 공식 웹사이트, 2026-12-19 강남셀리팅의원) 채널별 편수를 나눠 적는다.
+  const kinds = sourcePosts.map((p) => blogSourceLabel(p.url));
+  const primaryCount = kinds.filter((k) => k.kind === source.kind).length;
+  const otherCount = sourcePosts.length - primaryCount;
+  const other = kinds.find((k) => k.kind !== source.kind);
   return (
     <section
       aria-label="원문 출처"
@@ -35,7 +53,7 @@ export function BlogSourceAttribution({
       </p>
       <div className="bg-[var(--color-surface-bg)] border border-[var(--color-surface-border)] rounded-md p-4">
         <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-          이 글은 <span className="font-medium">{hospitalName}</span>이 직접 작성해
+          이 글은 <span className="font-medium">{hospitalName}</span>{subjectParticle(hospitalName)} 직접 작성해
           공개한{" "}
           <a
             href={sourceBlogUrl}
@@ -45,8 +63,10 @@ export function BlogSourceAttribution({
           >
             {sourceBlogName}
           </a>
-          의 {source.item} {sourcePosts.length}편을 메디록이 주제별로 재구성한 것입니다.
-          원문은 {source.channel}에서 그대로 확인하실 수 있습니다.
+          의 {source.item} {primaryCount}편
+          {otherCount > 0 && other ? `과 공식 ${other.channel} ${other.item} ${otherCount}편` : ""}을 메디록이
+          주제별로 재구성한 것입니다.
+          {otherCount > 0 ? " 원문은 아래 각 링크에서 그대로 확인하실 수 있습니다." : ` 원문은 ${source.channel}에서 그대로 확인하실 수 있습니다.`}
         </p>
 
         <ul className="mt-4 space-y-2">

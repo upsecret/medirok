@@ -70,6 +70,14 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
+
+/** 글 머리 출처 표기 — 원출처가 네이버 블로그와 웹사이트에 걸치면 둘 다 적는다(2026-12-19 강남셀리팅의원). */
+function sourceChannels(sourceBlogUrl: string, sourcePosts: { url: string }[]): string {
+  const primary = blogSourceLabel(sourceBlogUrl);
+  const other = sourcePosts.map((p) => blogSourceLabel(p.url)).find((k) => k.kind !== primary.kind);
+  return other ? `${primary.channel}·${other.channel}` : primary.channel;
+}
+
 export default async function BlogPostDetailPage({ params }: PageProps) {
   const raw = await params;
   const ownerSlug = decodeParam(raw.hospitalSlug);
@@ -174,7 +182,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             )}
           </p>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            의원 공식 {blogSourceLabel(post.sourceBlogUrl).channel} 기반 재구성 · 원문 {post.sourcePosts.length}편
+            의원 공식 {sourceChannels(post.sourceBlogUrl, post.sourcePosts)} 기반 재구성 · 원문 {post.sourcePosts.length}편
           </p>
         </header>
 

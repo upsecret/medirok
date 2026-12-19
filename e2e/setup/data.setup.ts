@@ -22,6 +22,8 @@ const relId = (v: unknown): number | string | undefined => {
 };
 
 setup("시드 데이터 확인 및 픽스처 기록", async ({ request }) => {
+  // 블로그 40편(2026-12-19)부터 dev 서버에서 전 편 GET이 30초 기본 제한을 넘는다(편당 0.6~1.9초 컴파일).
+  setup.setTimeout(180_000);
   const state: E2EState = {
     hospitalCount: 0,
     hospitalSlug: null,

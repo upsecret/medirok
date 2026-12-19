@@ -277,7 +277,7 @@ const FROM_NAVER: Entry[] = [
   },
 ];
 
-// ── 병원 웹사이트 원출처 블로그 (힐하우스) ──
+// ── 병원 웹사이트 사진을 쓰는 블로그 (힐하우스 · 2026-12-19 등록 5곳 — 진성형외과·닥터정리반·강남셀리팅·KD스타·초지라온) ──
 // 칼럼 본문에 이미지가 없어 해당 지점 페이지의 시설 사진에서 고른다. 커버와 다른 장을 쓴다
 // (같은 병원 블로그 목록에서 카드 배경과 글 썸네일이 겹쳐 보이지 않게).
 const FROM_SITE: Entry[] = [
@@ -485,6 +485,75 @@ const FROM_SITE: Entry[] = [
     alt: "힐하우스피부과 대구점 시술실",
     credit: "힐하우스피부과 공식 웹사이트",
     sourceUrl: `${HEALHOUSE_SITE}daegu/`,
+  },
+  // ── 2026-12-19 등록 고객사 5곳의 첫 글 — 다섯 장 모두 병원 사이트 사진(원출처 이미지는 사람·전후·제품·홍보 글자라 기각).
+  //    의원 커버(COVERS)와 다른 장이다. 파일은 병원 등록 때 받아 둔 후보 또는 손으로 잘라 둔 것이라 thumbnails:collect가 만들지 않는다.
+  {
+    collection: "blog-posts",
+    slug: "drchin-gangnam-glabellar-forehead-wrinkles",
+    // 진성형외과 공식 사이트 /about/ '병원 둘러보기' 영상(/videos/clinic-tour.mp4) 10.5초 장면(상담실 1).
+    // 영상 왼쪽 아래 자막("진성형외과 · 상담실 1")을 피해 1600×900으로 잘랐다(crop=1600:900:300:100).
+    // 의원 커버(consult-room2-crop, 상담실 2)와 다른 방이다. 사람·전후·기기·홍보 문구 없음(모니터 테두리 제조사 로고만 작게).
+    // 원문 페이지 사진은 원장 인물·전후 비교·시술 원리 그림·스톡 인물이라 뺐다. 주름 허브의 진피 단면 그림
+    // (wrinkle_deep_1, 1200×900)은 16:9로 자르면 1280×720보다 작아 예비로 둔다.
+    src: cand("drchin-site", "consult-room1-crop.jpg"),
+    filename: "drchin-gangnam-glabellar-forehead-wrinkles.jpg",
+    alt: "진성형외과 상담실",
+    credit: "진성형외과 공식 웹사이트",
+    sourceUrl: "https://drchin.co.kr/about/",
+  },
+  {
+    collection: "blog-posts",
+    slug: "liban-apgujeong-submentoplasty",
+    // 시술 페이지 이미지는 모델 얼굴(개요·부위)·원장 인물·해부 그림(345~690px)·여성 얼굴 일러스트뿐이라
+    // 의료진 소개 '공간' 사진 9장에서 골랐다. 09 파우더룸 — 사람·글자·포스터 없음(병원 등록 때 "커버 예비").
+    // 병원 커버(03 복도)와 다른 공간. 710×474라 1280×720으로 확대된다(예온 1-30·1-33 원문 일러스트와 같은 처리).
+    // 차선은 시술 페이지의 개념 그림(submento-concept-seo-v20261030.webp, 1536×1024) — 눈 없는 아래 얼굴·목 일러스트라 뺐다.
+    src: cand("liban-site", "doctor_facility_img09.png"),
+    filename: "liban-apgujeong-submentoplasty.jpg",
+    alt: "닥터정리반의원 파우더룸",
+    credit: "닥터정리반의원 공식 홈페이지",
+    sourceUrl: "https://liban.kr/about/doctor.php",
+  },
+  {
+    collection: "blog-posts",
+    slug: "celliting-gangnam-belly-fat-ultrasound",
+    // 원출처 중 공식 시술 안내 페이지(/body/ultrashape-power/)의 '집속 초음파' 그래픽 — 검은 바탕 동심원 음파,
+    // 사람·글자·장비 로고 없음(옛 사이트 sub61_sect3_img01.jpg에서 온 병원 자산). 네이버 원문 5편 46장은
+    // 시술·교육 장면(사람)·모델 복부 사진·장비 브랜드 로고·인증서·첨단재생/의료관광 배너·진료시간·지도라 제외(§10-4).
+    // 예비: 원문 224338111584의 진료실 문 사진(candidates/naver/…_224338111584_09.jpg, "진료실 1" 안내판).
+    src: cand("celliting-site", "4-1-feature-device.webp"),
+    filename: "celliting-gangnam-belly-fat-ultrasound.jpg",
+    alt: "피부 밖에서 한 점으로 모이는 초음파를 표현한 그래픽",
+    credit: "강남셀리팅의원 공식 웹사이트",
+    sourceUrl: "https://www.celliting-clinic.com/body/ultrashape-power/",
+  },
+  {
+    collection: "blog-posts",
+    slug: "kdstar-godeok-flat-wart",
+    // 참조 원문 10편의 이미지 62장은 전부 편평사마귀·쥐젖·점 임상 사진(피부 클로즈업, 레이저 직후 딱지 사진 포함)이거나
+    // 병원 로고·"윤우진 대표원장의 … 노하우" 같은 홍보 문구가 박힌 카드뉴스, 장비 사진이라 쓸 수 없다.
+    // 병원 사이트의 시술실(침대 두 개·수납장, 글자·사람·장비 없음)을 골랐다 — 의원 커버(clinic_lounge 대기 공간)와 다른 공간이다.
+    // 같은 시술실 사진이 병원이 운영하던 옛 사이트(kdstarderm.cafe24.com/interior)에도 있어 병원 자체 사진으로 확인했다.
+    src: cand("starderm-site", "clinic_treat.jpg"),
+    filename: "kdstar-godeok-flat-wart.jpg",
+    alt: "KD스타피부과의원 시술실",
+    credit: "KD스타피부과의원 공식 웹사이트",
+    sourceUrl: "https://starderm.co.kr/about",
+  },
+  {
+    collection: "blog-posts",
+    slug: "cjraon-ansan-cervical-screening",
+    // 병원소개 '둘러보기' 사진 중 상담실(책상·의자, 온도계가 달린 소형 냉장고). 사람·글자 없음.
+    // 의원 커버(about_7820ce68f13ec 대기실)와 다른 공간. 진찰 의자·초음파가 보이는 진찰실(about_5770…·7dc6…)과
+    // 처치실(about_3125…·4c7b…)은 의원 커버 때처럼 뺐다. 원문 칼럼 이미지 9장은 의사 캐릭터 일러스트와
+    // 인포그래픽 글자, /sub03_01은 사람 사진·백신 제품 사진·"정밀검사" 문구라 기각.
+    // about_7bc6535b98f55는 같은 파일(모바일본).
+    src: cand("cjraon-site", "about_617f7a44c4e3d.jpg"),
+    filename: "cjraon-ansan-cervical-screening.jpg",
+    alt: "초지라온산부인과의원 상담실",
+    credit: "초지라온산부인과의원 공식 홈페이지",
+    sourceUrl: "https://cjraonobgy.co.kr/sub01_01",
   },
 ];
 
