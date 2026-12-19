@@ -4,7 +4,7 @@
 원출처: [KD스타피부과의원 공식 블로그 "고덕 스타피부과"](https://blog.naver.com/biobiome) — 네이버, 병원 명의
 작성일: 2026-12-19 · 컬렉션: `blog-posts`
 
-> **본문 최종본은 `scripts/seed-blog-posts.ts`**(본문 상수 ㊴ `kdstarFlatWartBody`) 기준. 2026-12-19 같은 날 통합했다 — 출처 대장 1-39, 런북 §9-23. 통합은 메인 세션이 검토 뒤 고친 최종 원고 JSON에서 다시 생성했다(작업 폴더의 `seed-entry.ts.txt` 조각은 검토 전 것이라 쓰지 않았다). **운영 시드는 대기.**
+> **본문 최종본은 `scripts/seed-blog-posts.ts`**(본문 상수 ㊴ `kdstarFlatWartBody`) 기준. 2026-12-19 같은 날 통합했다 — 출처 대장 1-39, 런북 §9-23. 통합은 메인 세션이 검토 뒤 고친 최종 원고 JSON에서 다시 생성했다(작업 폴더의 `seed-entry.ts.txt` 조각은 검토 전 것이라 쓰지 않았다). **운영 반영 2026-12-19(`18dba07`).**
 > 검토에서 바뀐 것(메인 세션): 10번 절 첫 문장 "임신 중이어도 대부분 레이저 제거를 받을 수 있습니다." → "임신 중이라도 레이저 제거를 검토할 수 있습니다."(가능 여부를 단정하지 않게).
 > 원고 JSON·썸네일 항목·출처 대장 조각은 작업 폴더 `round-1219b/starderm/`(`kdstar-godeok-flat-wart.json`·`thumbnail.md`·`ledger.md`·`inbound-link.md`·`facts.md`). 번호는 ㊴·1-39·40편으로 확정했다(작업 때 가정한 ㊱·1-36·36편이 아니다).
 
@@ -153,7 +153,7 @@ URL: `/blog/kd스타피부과의원/kdstar-godeok-flat-wart`
 - **병원**: 편평사마귀 레이저 제거·먹는 약 병행이 지금도 하는 진료인지(원문 최신 2026-07), 진료 범위가 `seed-starderm.ts` tags "피부질환"에 든다고 본 판단.
 - **고객사**: 재게시 동의 — `content-sources.md` §0에 "업시크릿 고객사 — 2026-12-19 사용자가 메디록 등록·블로그 발행을 요청"으로 행을 넣었다. 병원 서면 동의 일자는 따로 없다.
 
-## 통합 (2026-12-19 — 했다, 운영 반영 대기)
+## 통합 (2026-12-19 — 했다, 같은 날 운영 반영)
 
 - `scripts/seed-blog-posts.ts` — `KDSTAR_BLOG` 상수, 본문 상수 ㊴ `kdstarFlatWartBody`와 upsert 블록을 최종 원고 JSON에서 생성해 넣었다(㊳ 다음, 편수 40). `authorDoctorSlug` 없음, `sourcePosts` 10건. hospitalSlug는 소문자 `kd스타피부과의원`(§9-22 "걸린 것" 2번).
 - `scripts/seed-thumbnails.ts` — `FROM_SITE` 끝에 `cand("starderm-site", "clinic_treat.jpg")` 항목.
@@ -174,4 +174,4 @@ URL: `/blog/kd스타피부과의원/kdstar-godeok-flat-wart`
 
 ---
 
-운영 반영은 대기 — 운영 시드·`rm -rf media/` 뒤 썸네일 시드·revalidate·운영 e2e·IndexNow는 메인 세션 확인 뒤(런북 §9-23 "운영 반영").
+운영 반영 2026-12-19 — 코드 `18dba07` 배포 → 운영 시드(`✓ create`) → `rm -rf media/` 뒤 썸네일 시드(원본 79/79) → revalidate(워밍 151/151) → 운영 e2e 72 passed · 3 skipped → IndexNow 200(런북 §9-23 "운영 반영").
