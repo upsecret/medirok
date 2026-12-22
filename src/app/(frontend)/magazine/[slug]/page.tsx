@@ -28,6 +28,7 @@ import {
   breadcrumbSchema,
 } from "@/lib/schema-generator";
 import { SITE_URL, absMediaUrl } from "@/lib/site";
+import { getBodyMedia, bodyImageUrls } from "@/lib/body-media";
 
 // 시드는 즉시 라이브라 캐시를 안 쓰고 있었다. 이제 ISR로 두고 발행 직후 반영은
 // /revalidate 엔드포인트가 담당한다(scripts/revalidate.ts · 런북 §9-3).
@@ -80,13 +81,15 @@ export default async function MagazineDetailPage({ params }: PageProps) {
     ? await getDoctorBySlug(magazine.authorDoctorSlug)
     : undefined;
 
-  const [linkedHospitals, relatedMagazines, authorHospital, authorOtherArticles] =
+  const [linkedHospitals, relatedMagazines, authorHospital, authorOtherArticles, bodyMedia] =
     await Promise.all([
       getHospitalsBySlugs(magazine.linkedHospitalSlugs ?? []),
       getRelatedMagazines(magazine),
       authorDoctor ? getHospitalByDoctorSlug(authorDoctor.slug) : undefined,
       // 저자 의사가 쓴 다른 글 (AuthorProfile에 전달)
       authorDoctor ? getAuthorOtherArticles(authorDoctor.slug, magazine.slug) : [],
+      // 본문 `media:` 이미지 — 참조가 없으면 쿼리하지 않는다
+      getBodyMedia(magazine.body, `magazine/${magazine.slug}`),
     ]);
 
   const url = `${SITE_URL}/magazine/${magazine.slug}`;
@@ -122,6 +125,7 @@ export default async function MagazineDetailPage({ params }: PageProps) {
         imageUrl: magazine.thumbnail
           ? absMediaUrl(magazine.thumbnail.featureUrl)
           : undefined,
+        bodyImageUrls: bodyImageUrls(magazine.body, bodyMedia),
       })
     );
   }
@@ -192,7 +196,7 @@ export default async function MagazineDetailPage({ params }: PageProps) {
             authorTitle={magazine.authorTitle}
           />
 
-          <Markdown source={magazine.body} />
+          <Markdown source={magazine.body} media={bodyMedia} />
 
           {magazine.priceTable && magazine.priceTable.length > 0 && (
             <PriceTable rows={magazine.priceTable} />

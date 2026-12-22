@@ -4,6 +4,20 @@
 import { SITE_URL } from "@/lib/site";
 import { blogSourceLabel } from "./blog-source";
 
+/**
+ * JSON-LD `image` 값 — 대표 이미지(썸네일)가 첫째, 본문 이미지가 그 뒤(2026-12-22).
+ * 본문 이미지가 없으면 예전과 똑같이 문자열 하나를 낸다(기존 글의 출력이 바뀌지 않게).
+ */
+function imageProp(
+  imageUrl: string | undefined,
+  bodyImageUrls: string[] | undefined,
+): { image?: string | string[] } {
+  const all = [imageUrl, ...(bodyImageUrls ?? [])].filter((u): u is string => Boolean(u));
+  const unique = [...new Set(all)];
+  if (unique.length === 0) return {};
+  return { image: unique.length === 1 ? unique[0] : unique };
+}
+
 interface BaseArticleProps {
   type: "Article" | "MedicalWebPage";
   title: string;
@@ -13,6 +27,8 @@ interface BaseArticleProps {
   authorName?: string;
   authorTitle?: string;
   imageUrl?: string;
+  /** 본문 이미지 절대 URL (본문 순서) — image 배열에 대표 이미지 뒤로 붙는다 */
+  bodyImageUrls?: string[];
   url: string;
 }
 
@@ -24,7 +40,7 @@ export function articleSchema(props: BaseArticleProps) {
     description: props.description,
     datePublished: props.publishedAt,
     dateModified: props.updatedAt ?? props.publishedAt,
-    ...(props.imageUrl && { image: props.imageUrl }),
+    ...imageProp(props.imageUrl, props.bodyImageUrls),
     ...(props.authorName && {
       author: {
         "@type": "Person",
@@ -66,6 +82,8 @@ interface BlogPostingProps {
   sourceBlogUrl: string;
   /** 대표 이미지 절대 URL */
   imageUrl?: string;
+  /** 본문 이미지 절대 URL (본문 순서) — image 배열에 대표 이미지 뒤로 붙는다 */
+  bodyImageUrls?: string[];
 }
 
 /**
@@ -81,7 +99,7 @@ export function blogPostingSchema(props: BlogPostingProps) {
     description: props.description,
     datePublished: props.publishedAt,
     dateModified: props.publishedAt,
-    ...(props.imageUrl && { image: props.imageUrl }),
+    ...imageProp(props.imageUrl, props.bodyImageUrls),
     ...(props.authorName && {
       author: {
         "@type": props.authorIsPerson ? "Person" : "Organization",

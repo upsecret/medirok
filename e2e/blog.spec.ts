@@ -7,6 +7,7 @@ import {
   expectCanonical,
 } from "./helpers";
 import { BLOG_GROUPS } from "../src/lib/blog-groups";
+import { BODY_IMAGE_FIXTURE } from "./fixtures/body-image-post";
 
 const state = loadState();
 const blog = state.blog;
@@ -361,5 +362,100 @@ test.describe("병원 소식 — 블로그 그룹", () => {
       checked++;
     }
     test.skip(checked === 0, "이 환경엔 블로그 그룹에 속한 글이 없습니다");
+  });
+});
+
+// ── 본문 이미지 `![alt](media:<파일 이름> "설명")` (2026-12-22) ──
+// 운영 글에는 아직 본문 이미지가 없어 e2e 전용 픽스처 글(scripts/seed-e2e.ts)로 검사한다.
+// 본문 참조 3개 중 2개만 media에 올려 두었다 — 나머지 하나는 풀리지 않는 참조 표본이다.
+test.describe("본문 이미지 (media: 참조)", () => {
+  const fx = BODY_IMAGE_FIXTURE;
+  const fxPath = `/blog/${encodeURIComponent(fx.hospitalSlug)}/${fx.post.slug}`;
+
+  test("문단 사이 figure 2장: 이미지 로드·원본 비율·alt·figcaption, 풀리지 않는 참조는 빠진다", async ({
+    page,
+  }) => {
+    const res = await page.goto(fxPath);
+    test.skip(res?.status() === 404, "본문 이미지 픽스처 글이 없습니다 (npm run e2e:seed)");
+    expect(res?.status()).toBe(200);
+
+    const figures = page.locator("article figure");
+    await expect(figures).toHaveCount(fx.rendered.length);
+
+    for (let i = 0; i < fx.rendered.length; i++) {
+      const want = fx.rendered[i];
+      const fig = figures.nth(i);
+      await fig.scrollIntoViewIfNeeded();
+      const img = fig.locator("img");
+      await expect(img).toHaveAttribute("alt", want.alt);
+      await expect(fig.locator("figcaption")).toHaveText(want.caption);
+
+      // next/image는 src가 깨져도 <img>를 남기므로 실제로 받아졌는지 naturalWidth로 본다
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), {
+          message: `${want.filename}가 로드되지 않았습니다`,
+        })
+        .toBe(true);
+
+      // 원본 비율: width·height 속성(자리 잡기 → 레이아웃 시프트 없음)과 화면 비율이 원본과 같다
+      const m = await img.evaluate((el: HTMLImageElement) => {
+        const r = el.getBoundingClientRect();
+        return {
+          attrW: Number(el.getAttribute("width")),
+          attrH: Number(el.getAttribute("height")),
+          w: r.width,
+          h: r.height,
+        };
+      });
+      expect(m.attrW, "width 속성 = 원본 폭").toBe(want.width);
+      expect(m.attrH, "height 속성 = 원본 높이").toBe(want.height);
+      expect(Math.abs(m.w / m.h - want.width / want.height), "화면 비율이 원본과 달라졌습니다").toBeLessThan(0.02);
+
+      // 문단과 문단 사이에 놓인다
+      const around = await fig.evaluate((el) => [
+        el.previousElementSibling?.tagName,
+        el.nextElementSibling?.tagName,
+      ]);
+      expect(around, `${want.filename} 앞뒤가 문단이어야 합니다`).toEqual(["P", "P"]);
+    }
+
+    // 올리지 않은 참조는 그리지 않는다 — 깨진 그림도, 원래 문법도 드러나지 않는다
+    for (const miss of fx.missing) {
+      await expect(page.locator(`article img[alt="${miss.alt}"]`)).toHaveCount(0);
+    }
+    const text = await page.locator("article").innerText();
+    expect(text).not.toContain("media:");
+    expect(text).not.toContain("![");
+  });
+
+  test("서버 HTML에서 <figure>가 <p> 안에 들어가지 않는다", async ({ request }) => {
+    const res = await request.get(fxPath);
+    test.skip(res.status() === 404, "본문 이미지 픽스처 글이 없습니다 (npm run e2e:seed)");
+    // 브라우저는 <p> 안에서 <figure>를 만나면 <p>를 강제로 닫아 DOM에서는 안 보인다 —
+    // 그래서 화면 구조가 아니라 서버가 보낸 HTML로 검사한다.
+    const article = (await res.text()).match(/<article[\s\S]*<\/article>/)?.[0] ?? "";
+    expect((article.match(/<figure\b/g) ?? []).length).toBe(fx.rendered.length);
+    expect(article, "<p> 안에 <figure>가 있습니다").not.toMatch(
+      /<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?<figure\b/
+    );
+    expect(article, "</figure> 바로 뒤에 </p>가 있습니다").not.toMatch(/<\/figure>\s*<\/p>/);
+  });
+
+  test("JSON-LD: BlogPosting.image = 대표 이미지 + 본문 이미지(본문 순서)", async ({ page }) => {
+    const res = await page.goto(fxPath);
+    test.skip(res?.status() === 404, "본문 이미지 픽스처 글이 없습니다 (npm run e2e:seed)");
+    const posting = await expectJsonLdType(page, "BlogPosting");
+    const image = posting.image as unknown;
+    expect(Array.isArray(image), "본문 이미지가 있으면 image는 배열이다").toBe(true);
+    const urls = image as string[];
+    expect(urls).toHaveLength(1 + fx.rendered.length);
+    for (const u of urls) expect(u).toMatch(/^https?:\/\//);
+    // 대표 이미지(feature 파생본)가 첫째
+    expect(urls[0]).toContain(fx.thumbnail.filename.replace(/\.jpg$/, "-1280x720.jpg"));
+    // 본문 이미지는 원본, 본문 순서 — 풀리지 않은 참조는 빠진다
+    fx.rendered.forEach((r, i) => expect(urls[i + 1].endsWith(`/${r.filename}`)).toBe(true));
+    for (const miss of fx.missing) {
+      expect(urls.some((u) => u.includes(miss.filename))).toBe(false);
+    }
   });
 });

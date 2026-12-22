@@ -14,9 +14,14 @@
  *   blog-posts: hospitalSlug → hospital, authorDoctorSlug → authorDoctor
  *
  * 주의: 참조 대상이 먼저 존재해야 한다 (departments/regions → hospitals → magazines/blog-posts 순).
+ *
+ * 본문 이미지(2026-12-22): magazines·blog-posts는 쓰기 직전에 본문의 `media:` 참조를 검사한다
+ * (scripts/body-images.ts — 목록 등록·alt/설명 일치·자리·장수). 걸리면 그 글을 쓰지 않고 멈춘다.
+ * 시드는 곧 운영 반영이라 잘못된 본문이 라이브로 나가기 전에 막는 자리가 여기다.
  */
 
 import type { Payload } from "payload";
+import { assertBodyImageRefs, BODY_IMAGES, type BodyImageEntry } from "./body-images";
 
 type AnyData = Record<string, unknown>;
 type Collection =
@@ -57,8 +62,15 @@ export async function upsertWithRefs(
   payload: Payload,
   collection: Collection,
   slug: string,
-  dataIn: AnyData
+  dataIn: AnyData,
+  opts: {
+    /** 본문 이미지 목록 — 기본은 운영 목록(BODY_IMAGES). e2e 픽스처만 자기 목록을 넘긴다 */
+    bodyImages?: readonly BodyImageEntry[];
+  } = {}
 ): Promise<number | string> {
+  if (collection === "magazines" || collection === "blog-posts") {
+    assertBodyImageRefs(collection, slug, dataIn.body, dataIn.publishedAt, opts.bodyImages ?? BODY_IMAGES);
+  }
   const data: AnyData = { ...dataIn };
   let embeddedDoctors: AnyData[] | undefined;
 

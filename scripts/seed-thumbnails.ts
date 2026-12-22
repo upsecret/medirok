@@ -2,10 +2,20 @@
  * 매거진·블로그 대표 이미지 시드 — 선정본을 1280×720으로 잘라 Media에 올리고 문서에 연결.
  *
  * 실행:
- *   npm run seed:thumbnails               (운영 — .env.local)
- *   npm run seed:thumbnails -- --dry      (업로드 없이 소스 존재 여부만 점검)
- *   npm run seed:thumbnails -- --optional (없는 원본은 건너뛴다 — e2e용)
- *   npm run seed:thumbnails -- --refresh=<slug,…>  (이미지 교체 — 기존 media를 지우고 재업로드)
+ *   npm run seed:thumbnails               (운영 — .env.local, 끝에 revalidate)
+ *   node --env-file=.env.local --import tsx/esm scripts/seed-thumbnails.ts --dry
+ *                                         (업로드 없이 목록·소스 존재 여부만 점검 — DB에 붙지 않는다)
+ *   … seed-thumbnails.ts --optional       (없는 원본은 건너뛴다 — e2e용)
+ *   … seed-thumbnails.ts --refresh=<slug,…>  (이미지 교체 — 기존 media를 지우고 재업로드)
+ *
+ * ⚠ `npm run seed:thumbnails -- --dry`는 드라이런이 아니다. npm은 `--` 뒤 인자를 스크립트
+ *   문자열 **맨 끝**(`… && npm run revalidate`)에 붙이므로 이 스크립트는 --dry 없이 돌아
+ *   실제로 올린다. 드라이런은 위처럼 node로 직접 호출한다(런북 §10-2).
+ *
+ * 본문 이미지(2026-12-22): `scripts/body-images.ts`의 BODY_IMAGES도 같은 실행에서 올린다.
+ * 썸네일과 달리 자르지 않고(원래 비율, 폭 1280px 안) 문서에 연결하지도 않는다 — 본문의
+ * `![alt](media:<파일 이름> "설명")`가 렌더할 때 filename으로 찾는다. 올리기 전에 블로그·매거진
+ * 시드 파일의 `media:` 참조가 전부 목록에 있는지, 목록의 원본이 있는지 먼저 본다.
  *
  * --optional이 필요한 이유: 차용 원본은 외부 사이트에서 받아오므로 네트워크가 없거나
  * 갓 클론한 환경에는 없다. 반면 생성 카드는 로컬에서 만들 수 있어 항상 존재한다.
@@ -28,6 +38,12 @@ import path from "node:path";
 import os from "node:os";
 import sharp from "sharp";
 import { getSeedPayload } from "./seed-payload";
+import {
+  BODY_IMAGES,
+  checkBodyImageList,
+  ensureBodyImage,
+  type BodyImageEntry,
+} from "./body-images";
 
 const CAND = path.resolve(".thumbnails/candidates");
 const GEN = path.resolve(".thumbnails/generated");
@@ -773,6 +789,61 @@ const exists = async (p: string): Promise<boolean> =>
     .then(() => true)
     .catch(() => false);
 
+/**
+ * 본문 이미지 목록 검사 — 업로드 전에 전부 알린다(썸네일 누락 검사와 같은 이유).
+ *
+ * - 목록 자체(파일 이름 규칙·중복·빈 alt/caption) → 실패
+ * - 같은 원본을 대표 이미지(블로그·매거진 썸네일)로 이미 쓰고 있음 → 실패
+ *   (같은 글의 커버, 같은 사이트의 다른 글에서 쓴 그림을 다시 쓰지 않는다 — 런북 §9-2)
+ * - 블로그·매거진 시드 파일 본문의 `media:` 참조가 목록에 없음 → 실패 (--optional이어도)
+ *   글 시드(upsertWithRefs)도 같은 것을 보지만, 이미지 시드만 따로 돌릴 때도 잡히게 한다
+ * - 목록에 있는데 어느 본문도 참조하지 않음 → 경고 (올려도 화면에 안 나온다)
+ */
+async function checkBodyImages(entries: readonly BodyImageEntry[]): Promise<string[]> {
+  const problems = checkBodyImageList(entries);
+
+  const thumbBySrc = new Map(
+    ENTRIES.filter((e) => e.collection !== "hospitals").map((e) => [e.src, e.slug]),
+  );
+  // 파일 이름이 대표 이미지와 겹치면 멱등 조회(filename)가 남의 그림을 집는다 —
+  // 예: 글 "foo"의 본문 이미지 foo-1.jpg와 글 "foo-1"의 썸네일 foo-1.jpg
+  const thumbByName = new Map(
+    ENTRIES.map((e) => [e.filename ?? (e.kind === "logo" ? `${e.slug}-logo.png` : `${e.slug}.jpg`), e.slug]),
+  );
+  for (const b of entries) {
+    const used = thumbBySrc.get(b.src);
+    if (used) problems.push(`${b.filename}: ${used}의 대표 이미지와 같은 원본입니다`);
+    const sameName = thumbByName.get(b.filename);
+    if (sameName) problems.push(`${b.filename}: ${sameName}의 대표 이미지와 파일 이름이 같습니다`);
+  }
+
+  const scriptsDir = path.resolve("scripts");
+  const files = (await fs.readdir(scriptsDir))
+    .filter((f) => f === "seed-blog-posts.ts" || /^seed-magazine-.+\.ts$/.test(f))
+    .sort();
+  const registered = new Set(entries.map((e) => e.filename));
+  const referenced = new Set<string>();
+  for (const f of files) {
+    const text = await fs.readFile(path.join(scriptsDir, f), "utf8");
+    // 파일 이름만 뽑는다 — 본문이 템플릿 리터럴이 아니어서 따옴표가 이스케이프돼 있어도
+    // 놓치지 않게 제목("…") 부분은 보지 않는다. 문법·자리 검사는 글 시드(upsertWithRefs)가 한다.
+    for (const m of text.matchAll(/\]\(\s*<?media:([^\s>)"'`\\]+)/g)) {
+      const name = m[1];
+      const line = text.slice(0, m.index ?? 0).split("\n").length;
+      referenced.add(name);
+      if (!registered.has(name)) {
+        problems.push(`scripts/${f} ${line}행: media:${name}가 본문 이미지 목록에 없습니다`);
+      }
+    }
+  }
+  for (const e of entries) {
+    if (!referenced.has(e.filename)) {
+      console.log(`⚠ 본문 이미지 ${e.filename} — 어느 본문도 참조하지 않습니다(올려도 화면에 안 나온다)`);
+    }
+  }
+  return problems;
+}
+
 async function main(): Promise<void> {
   const dry = process.argv.includes("--dry");
   const optional = process.argv.includes("--optional");
@@ -797,6 +868,14 @@ async function main(): Promise<void> {
       .filter(Boolean)
   );
 
+  // 본문 이미지 목록·참조 검사 — 코드(목록)와 본문이 어긋난 것이라 --optional이어도 멈춘다
+  const bodyProblems = await checkBodyImages(BODY_IMAGES);
+  if (bodyProblems.length > 0) {
+    console.error("✗ 본문 이미지 검사 실패:\n  " + bodyProblems.join("\n  "));
+    console.error("\n  목록: scripts/body-images.ts · 규칙: 런북 §10-8");
+    process.exit(1);
+  }
+
   // 소스 누락은 업로드를 시작하기 전에 전부 알린다 — 절반만 올라간 상태가 제일 곤란하다
   const present: Entry[] = [];
   const missing: string[] = [];
@@ -808,6 +887,11 @@ async function main(): Promise<void> {
     }
     if (await exists(e.src)) present.push(e);
     else missing.push(`${e.slug} ← ${path.relative(process.cwd(), e.src)}`);
+  }
+  const presentBody: BodyImageEntry[] = [];
+  for (const b of BODY_IMAGES) {
+    if (await exists(b.src)) presentBody.push(b);
+    else missing.push(`${b.filename} (본문 이미지) ← ${path.relative(process.cwd(), b.src)}`);
   }
 
   if (missing.length > 0) {
@@ -821,8 +905,9 @@ async function main(): Promise<void> {
     console.log(`⚠ 원본 없음 ${missing.length}건 — 건너뜁니다:\n  ${missing.join("\n  ")}`);
   }
   console.log(`✓ 원본 ${present.length}/${ENTRIES.length}장 확인`);
+  console.log(`✓ 본문 이미지 원본 ${presentBody.length}/${BODY_IMAGES.length}장 확인`);
   if (dry) process.exit(0);
-  if (present.length === 0) {
+  if (present.length === 0 && presentBody.length === 0) {
     console.log("올릴 이미지가 없습니다.");
     process.exit(0);
   }
@@ -969,9 +1054,26 @@ async function main(): Promise<void> {
     console.log(`  → 연결          ${e.collection}/${e.slug}.${field}`);
   }
 
+  // 본문 이미지 — 문서에 연결하지 않는다(본문 media: 참조가 filename으로 찾는다).
+  // --refresh=<slug>는 그 글의 본문 이미지를 같은 이름으로 지우고 다시 올린다(로컬 파일이
+  // 사라진 e2e DB를 고칠 때). 운영에서 그림을 **바꿀** 때는 썸네일과 같이 새 파일 이름을 쓴다(§10-8).
+  let bodyCreated = 0;
+  let bodyReused = 0;
+  for (const b of presentBody) {
+    const r = await ensureBodyImage(payload, b, tmp, { refresh: refresh.has(b.slug) });
+    if (r.created) {
+      bodyCreated++;
+      console.log(`  + 본문 이미지 생성  ${b.filename}`);
+    } else {
+      bodyReused++;
+      console.log(`  = 본문 이미지 재사용 ${b.filename}`);
+    }
+  }
+
   await fs.rm(tmp, { recursive: true, force: true });
   console.log(
-    `\n✅ 완료 — media 생성 ${created} / 재사용 ${reused}, 문서 연결 ${linked}`
+    `\n✅ 완료 — media 생성 ${created} / 재사용 ${reused}, 문서 연결 ${linked}` +
+      ` · 본문 이미지 생성 ${bodyCreated} / 재사용 ${bodyReused}`
   );
   process.exit(0);
 }

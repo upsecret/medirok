@@ -155,6 +155,21 @@ export interface Thumbnail {
   blurDataURL?: string;
 }
 
+/**
+ * 본문 이미지 — 마크다운 `![alt](media:<파일 이름> "caption")`가 가리키는 media 문서.
+ * 썸네일과 달리 크기 파생본(card·feature는 가운데를 잘라 낸다)을 쓰지 않고 **원본**을
+ * 원래 비율 그대로 그린다. width·height는 레이아웃 시프트를 막는 데 필요해 필수다.
+ * alt·caption은 media 문서가 아니라 본문 마크다운의 것을 화면에 쓴다(본문이 원본).
+ */
+export interface BodyImage {
+  url: string;
+  width: number;
+  height: number;
+  /** media 문서의 alt — 본문 alt가 비었을 때만 대신 쓴다 */
+  alt: string;
+  blurDataURL?: string;
+}
+
 export interface Magazine {
   slug: string;
   type: MagazineType;

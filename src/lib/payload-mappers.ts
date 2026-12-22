@@ -18,6 +18,7 @@ import type {
   MagazineType,
   BlogPost,
   Thumbnail,
+  BodyImage,
 } from "@/types";
 
 export type Raw = Record<string, unknown>;
@@ -153,6 +154,25 @@ export function mapMediaDoc(doc: Raw): Thumbnail | undefined {
     height: optNum(doc.height),
     // 백필 전 문서는 비어 있다 — 빈 문자열은 넘기지 않는다.
     // next/image는 placeholder="blur"인데 blurDataURL이 falsy면 에러를 던진다.
+    blurDataURL: str(doc.blurDataURL) || undefined,
+  };
+}
+
+/**
+ * media 도큐먼트 → BodyImage (본문 이미지, 2026-12-22).
+ * 원본 url을 쓴다 — card·feature 파생본은 16:9로 가운데를 잘라 내 본문 그림에 맞지 않는다.
+ * 크기를 모르면 레이아웃 시프트 없이 그릴 수 없으므로 풀리지 않은 것으로 본다.
+ */
+export function mapBodyImageDoc(doc: Raw): BodyImage | undefined {
+  const url = publicMediaUrl(str(doc.url));
+  const width = optNum(doc.width);
+  const height = optNum(doc.height);
+  if (!url || !width || !height) return undefined;
+  return {
+    url,
+    width,
+    height,
+    alt: str(doc.alt),
     blurDataURL: str(doc.blurDataURL) || undefined,
   };
 }
